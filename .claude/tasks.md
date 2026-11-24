@@ -558,7 +558,8 @@ Status values: `todo` | `in progress` | `blocked` | `done` | `dropped`
 
 ### T4: Narrow windows
 - **Status:** in progress (decision 4 answered (a) on 2026-11-12; plan
-  approved and mock-ups drawn 2026-11-24; waiting on my choice)
+  approved and mock-ups drawn 2026-11-24, commit 4a984aa; waiting on
+  decision 44)
 - **Goal:** Decide what the app does when the window is narrow. Today
   nothing adapts: at the 640-pixel minimum the content column gets about 60
   pixels between the sidebar and the panel.
@@ -863,6 +864,7 @@ decision to docs/design.md with its reason, or to Decisions below.
 41. T4: what the 400-pixel drawing is: (a) a phone screen, 400 by 800, with 44-pixel touch targets and nothing that needs hover; the desktop minimum stays 640; (b) the desktop window narrowed to 400, with mouse-sized controls, as if `minWidth` dropped to 400; (c) both. **Answer:** (b)
 42. T4: how many layouts per width: (a) today's layout beside one proposal (the UI review's: the panel folds to its rail at 1100 and narrower, the sidebar too at 860 and narrower, and a column opened from its rail lies over the content); 18 artboards; (b) today's layout beside two proposals (the one in (a); and one with no rails, where top bar buttons open the sidebar and the panel over the content); about 24 artboards. **Answer:** (a)
 43. T4: the plan in `.claude/work/t4-narrow-windows/plan.md`: (a) approved; (b) change it. **Answer:** (a)
+44. T4: what to build, after the mock-ups in `.claude/work/t4-narrow-windows/mockups/index.html`: (a) the rails at 1100 and 860 as drawn in artboards 4 to 10, with the minimum width kept at 640; the five changes drawn only at 400 are not built; (b) the same, and the minimum width drops to 400 with the five changes of artboards 11 to 17; (c) no layout change; `minWidth` rises to 1000; (d) leave it as it is, and docs/design.md records that; (e) change the drawings first, and I say how. **Answer:**
 
 ## Inbox
 
