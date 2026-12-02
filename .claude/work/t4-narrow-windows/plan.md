@@ -113,5 +113,32 @@ Decisions 40 to 43 in `.claude/tasks.md`.
 - [x] 2026-11-24: `reviewer` read the mock-ups: not approved, three major findings, all fixed the same day. (1) The drawings cut the content off where the app scrolls and keeps a 15-pixel scrollbar gutter; the drawings now use the app's own overflow rules, so pages scroll and the "today" artboards at 860 and 640 show the sideways scrollbar. (2) The breadcrumbs kept the page's name whole; the app shortens every name alike, and the drawings now do. (3) Captions 14 to 16 forgot the other rail: 111, 51, and 51 pixels stay in view, not 140, 80, and 80. Minor findings fixed: widths 1 pixel high (the panel's border); a body table forced to scroll at 400 (removed; it wraps as in the app); Search not named in caption 13; a text "Add" in the picker (the app has a plus); the pictured card on index-card paper (the app uses the photo frame); the Fit scale; "Grey"; the click-outside rule.
 - [x] 2026-11-24: `reviewer` re-check: approved with findings. Every earlier finding is closed except one left open by choice: captions 14 to 17 do not repeat the 400-only changes; the heading of the 400 set states them. After the fixes the agent saw artboards 1 to 4, 7, 9, and 11 to 17 in screenshots; 5 and 8 were seen before the fixes only; 6 and 10 were seen before the fixes, and 9 shows the same board after them.
 - Not judged by the agent: whether the "today" artboards (1 to 3) match the real window at 1100, 860, and 640. They are computed from the app's styles. The owner can check by resizing the real window.
-- [ ] The owner's choice, written to `docs/design.md`.
-- [ ] Wrap-up.
+- [x] 2026-12-02: the owner chose decision 44 (a): the rails at 1100 and 860 as drawn in artboards 4 to 10; the minimum stays 640; the five 400-only changes are not built. `docs/design.md` section 5 has the rule and its reason, marked not built.
+- [x] 2026-12-02: wrap-up. Gates: 31 unit, 188 behavior, 184 UI tests, clippy clean, format clean, svelte-check clean. `reviewer` read the wrap-up diff: approved with findings, one major (the proposal named only the rail's button as an opener) and twelve minor; all are fixed in the design bullet or listed as open questions above, except three questions it asks the owner (decisions 45 to 47 in `.claude/tasks.md`).
+
+## Proposed follow-up task
+
+Proposed to the owner on 2026-12-02. The agent does not add it to `.claude/tasks.md`; an Inbox line points here.
+
+**Narrow windows: build the rails.** UI only; nothing in `core` or `app`.
+
+- Goal: the app follows the "Narrow windows" rule of `docs/design.md` section 5.
+- Inputs: that rule; the mock-ups (artboards 4 to 10); T4's Notes in `.claude/tasks.md` (the panel takes 321 pixels open and 29 as a rail; the content column keeps a 15-pixel scrollbar gutter); `App.svelte`, `SidebarFrame.svelte`, `EntryPanel.svelte`, `BoardPanel.svelte`; two Inbox defects that the rule makes a common state: the breadcrumbs start 56 pixels right of the content column with the sidebar folded, and the entry header's controls move when the panel folds.
+- Done when:
+  - At 1100 pixels wide or narrower the right panel of the entry page and of the board page shows as its rail, whatever the saved choice is. At 860 or narrower the sidebar inside a guide does too.
+  - The automatic fold writes nothing to `config.toml`. Widening the window brings both columns back as they were saved.
+  - A rail's button in a narrow window opens its column over the content. Nothing moves. Escape or the fold button closes it; a click outside closes it only when nothing is typed in it.
+  - The rule that decides the state from the window's width and the saved choices is a pure function with Vitest tests, both thresholds included.
+  - Edit's own fold of the panel, and "open for this edit only", still work in a wide and in a narrow window.
+  - The notice still stops short of the right panel or its rail.
+  - `docs/checklist.md` has lines for all of it; `docs/design.md` no longer says "not built yet".
+- Open questions for that task (the second review, 2026-12-02, found the ones marked R):
+  - Whether the thresholds are the same in Compact, where the columns are 220 and 280 pixels.
+  - Whether a dragged sidebar or a dragged panel (R) moves its threshold.
+  - Where keyboard focus goes when an opened column closes.
+  - R: what the other openers do in a narrow window. Today each writes the saved choice: Control+F and Add entries on a board, Control+R, and the palette's show or hide commands (`BoardView.svelte`, `App.svelte`). The rule says the saved choice is not written.
+  - R: whether the rule covers the sidebar on the guides list and in Settings, which were not drawn.
+  - R: which wins in a narrow window, the rule or the "keep the panel open while editing" setting.
+  - R: where a notice and its Undo sit while a column lies over the content.
+  - R: a selected string's controls are in the board panel, which is a rail at 1100 and narrower.
+- Out of scope: any change below 640 pixels; the five changes drawn at 400; a phone layout.

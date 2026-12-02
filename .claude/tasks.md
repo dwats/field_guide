@@ -58,6 +58,14 @@ after it.
 T3 is done. I validated its not judged check on 2026-11-24 (Tab reaches
 the switch, the focus ring shows, Space and Enter flip it).
 
+Gates last run on 2026-12-02 at the end of T4: 31 unit, 188 behavior, 184
+UI tests, clippy clean, format clean, svelte-check clean. T4 changed no
+code; the last release build is still the one of cce45e0.
+
+T4 is done: I chose decision 44 (a) on 2026-12-02. The "Narrow windows"
+rule is in docs/design.md section 5 and is not built. Decisions 45 to 47
+are open.
+
 ## Carry-over from the long session
 
 Things that were only in the conversation.
@@ -557,16 +565,17 @@ Status values: `todo` | `in progress` | `blocked` | `done` | `dropped`
     with four guides. The next migration is 0009.
 
 ### T4: Narrow windows
-- **Status:** in progress (decision 4 answered (a) on 2026-11-12; plan
-  approved and mock-ups drawn 2026-11-24, commit 4a984aa; waiting on
-  decision 44)
+- **Status:** done (mock-ups drawn and reviewed 2026-11-24, commit
+  4a984aa; I chose decision 44 (a) on 2026-12-02; nothing is built)
 - **Goal:** Decide what the app does when the window is narrow. Today
   nothing adapts: at the 640-pixel minimum the content column gets about 60
   pixels between the sidebar and the panel.
 - **Done when:**
-  - [ ] Under (a): mock-ups at 1100, 860, and 400 pixels wide of the entry
+  - [x] Under (a): mock-ups at 1100, 860, and 400 pixels wide of the entry
         page, the guide page, and a board, and I have chosen what to build.
-        Nothing is built in this task.
+        Nothing is built in this task. (Decision 44 (a), 2026-12-02. The
+        two boxes below belong to options (b) and (c) of decision 4, which
+        were not chosen.)
   - [ ] Under (b): a scope note for a phone build (touch, no hover, files,
         packaging), and I have chosen.
   - [ ] Under (c): the task is dropped and docs/design.md records it.
@@ -605,6 +614,24 @@ Status values: `todo` | `in progress` | `blocked` | `done` | `dropped`
     column always keeps a 15-pixel scrollbar gutter. Real content widths
     with both columns open: 519 at 1100, 279 at 860, 59 at 640. With the
     proposal: 811, 803, 583, and 343 at 400.
+  - Closed 2026-12-02. My choice, decision 44 (a): the rails at 1100 and
+    860 as drawn in artboards 4 to 10; the minimum width stays 640; the
+    five changes drawn only at 400 are not built. `docs/design.md`
+    section 5, "Narrow windows", has the rule and its reason, marked "not
+    built yet".
+  - Nothing builds the rule yet. The agent's proposal for a build task is
+    at the end of `.claude/work/t4-narrow-windows/plan.md`, with done
+    criteria and its open questions. It is not in the task list; an
+    Inbox line points at it.
+  - Wrap-up 2026-12-02. Gates: 31 unit, 188 behavior, 184 UI tests,
+    clippy clean, format clean, svelte-check clean. `reviewer` on the
+    wrap-up diff: approved with findings. Its major finding: shortcuts
+    and palette commands that open a column write the saved choice today,
+    and the proposal named only the rail's button. That and seven more
+    are open questions of the proposed build task. Its three questions
+    for me are decisions 45 to 47; none blocks T4.
+  - Not judged, for me to validate: artboards 1 to 3 against the real
+    window at 1100, 860, and 640 pixels wide.
 
 ### T5: Facts box mock-up
 - **Status:** todo
@@ -864,7 +891,10 @@ decision to docs/design.md with its reason, or to Decisions below.
 41. T4: what the 400-pixel drawing is: (a) a phone screen, 400 by 800, with 44-pixel touch targets and nothing that needs hover; the desktop minimum stays 640; (b) the desktop window narrowed to 400, with mouse-sized controls, as if `minWidth` dropped to 400; (c) both. **Answer:** (b)
 42. T4: how many layouts per width: (a) today's layout beside one proposal (the UI review's: the panel folds to its rail at 1100 and narrower, the sidebar too at 860 and narrower, and a column opened from its rail lies over the content); 18 artboards; (b) today's layout beside two proposals (the one in (a); and one with no rails, where top bar buttons open the sidebar and the panel over the content); about 24 artboards. **Answer:** (a)
 43. T4: the plan in `.claude/work/t4-narrow-windows/plan.md`: (a) approved; (b) change it. **Answer:** (a)
-44. T4: what to build, after the mock-ups in `.claude/work/t4-narrow-windows/mockups/index.html`: (a) the rails at 1100 and 860 as drawn in artboards 4 to 10, with the minimum width kept at 640; the five changes drawn only at 400 are not built; (b) the same, and the minimum width drops to 400 with the five changes of artboards 11 to 17; (c) no layout change; `minWidth` rises to 1000; (d) leave it as it is, and docs/design.md records that; (e) change the drawings first, and I say how. **Answer:**
+44. T4: what to build, after the mock-ups in `.claude/work/t4-narrow-windows/mockups/index.html`: (a) the rails at 1100 and 860 as drawn in artboards 4 to 10, with the minimum width kept at 640; the five changes drawn only at 400 are not built; (b) the same, and the minimum width drops to 400 with the five changes of artboards 11 to 17; (c) no layout change; `minWidth` rises to 1000; (d) leave it as it is, and docs/design.md records that; (e) change the drawings first, and I say how. **Answer:** (a)
+45. T4 wrap-up review, about the new "Narrow windows" bullet in docs/design.md: is "rules out half of a 1920-pixel screen" my reason for not raising the minimum width to 1000? It is the agent's reason, taken from the UI review's item 27: (a) yes, keep it; (b) no, remove it or replace it. **Answer:**
+46. T4 wrap-up review, for the build task: in a narrow window, what do Control+F, Control+R, Add entries, and the palette's show or hide commands do? Today each writes the saved choice: (a) decide in the build task; (b) open the column over the content and write nothing; (c) do nothing while the column is a rail. **Answer:**
+47. T4 wrap-up review, for the build task: does the rule cover the sidebar on the guides list and in Settings, which were not drawn? (a) decide in the build task; (b) yes. **Answer:**
 
 ## Inbox
 
@@ -920,6 +950,7 @@ Format: `- [date] [agent|me] idea or problem — where it came up`
 
 - [2026-11-13] [agent] Question: while a board in the Trash holds a name, every import of the same archive makes one more board, "Name (imported)", then "Name (imported 2)". Match the renamed board on a later import? It belongs with decision 12 — T2
 - [2026-11-13] [agent] Guess: one purge line differs from the Trash design: "7 of those relations are with entries in other guides." The design's wording read as if those relations were counted twice. Keep or change?
+- [2026-12-02] [agent] Proposal: a build task for the "Narrow windows" rule of docs/design.md section 5 (decision 44 (a)). UI only. The proposed goal, done criteria, and open questions are at the end of `.claude/work/t4-narrow-windows/plan.md`. For triage: add it as a task, and say where it goes in the order — T4 wrap-up
 
 **Board enhancements**
 
@@ -1008,3 +1039,4 @@ Format: `- [date] decision — reason`
 - [2026-11-24] T3 validated by me: with focus on a color swatch in the panel, Tab reaches the "Label background" switch, and Space and Enter flip it (pass). My three observations are in the Inbox: two were there already and are marked as seen again; the Tab path from a selected string into the panel is a new line.
 - [2026-11-24] T3: the focus ring on the "Label background" switch was present - my answer (a). Both keyboard lines for the switch are checked in `docs/checklist.md`.
 - [2026-11-24] T4, my answers to decisions 40 to 43: (a), (b), (a), (a). The mock-ups are static HTML files in `.claude/work/t4-narrow-windows/mockups/` that load the app's own `ui/src/app.css`; nothing leaves the machine. The 400-pixel drawing is the desktop window narrowed to 400 with mouse-sized controls, not a phone screen. My words: "Mobile support isn't something that has been discussed up until this point at length. If we add it it will come once we're feature complete as an after thought." Today's layout is drawn beside one proposal, the UI review's rails. The plan is approved.
+- [2026-12-02] T4, my answer (a) to decision 44: build the rails at 1100 and 860 as drawn in artboards 4 to 10, and keep the minimum width at 640. The five changes drawn only at 400 are not built. The rule and its reason are in docs/design.md section 5, "Narrow windows". Nothing is built in T4; the build is a proposal in the Inbox.
