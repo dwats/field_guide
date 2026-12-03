@@ -64,7 +64,8 @@ code; the last release build is still the one of cce45e0.
 
 T4 is done: I chose decision 44 (a) on 2026-12-02. The "Narrow windows"
 rule is in docs/design.md section 5 and is not built. Decisions 45 to 47
-are open.
+are answered (2026-12-02). Decision 48 is open: the 1100 threshold on my
+1080-pixel portrait monitor.
 
 ## Carry-over from the long session
 
@@ -630,6 +631,13 @@ Status values: `todo` | `in progress` | `blocked` | `done` | `dropped`
     and the proposal named only the rail's button. That and seven more
     are open questions of the proposed build task. Its three questions
     for me are decisions 45 to 47; none blocks T4.
+  - Decisions 45 to 47 answered 2026-12-02, after the close. 45: I did
+    not rule out a minimum of 1000 explicitly; it fell away when the
+    rails were chosen. I have no problem with supporting narrow windows,
+    and I often run the app on a 1920 by 1080 monitor in portrait (1080
+    pixels wide). The design bullet's reason is replaced. 46 and 47: (a),
+    decided in the build task. New decision 48: on that monitor the
+    1100 threshold always shows the panel as its rail.
   - Not judged, for me to validate: artboards 1 to 3 against the real
     window at 1100, 860, and 640 pixels wide.
 
@@ -892,9 +900,10 @@ decision to docs/design.md with its reason, or to Decisions below.
 42. T4: how many layouts per width: (a) today's layout beside one proposal (the UI review's: the panel folds to its rail at 1100 and narrower, the sidebar too at 860 and narrower, and a column opened from its rail lies over the content); 18 artboards; (b) today's layout beside two proposals (the one in (a); and one with no rails, where top bar buttons open the sidebar and the panel over the content); about 24 artboards. **Answer:** (a)
 43. T4: the plan in `.claude/work/t4-narrow-windows/plan.md`: (a) approved; (b) change it. **Answer:** (a)
 44. T4: what to build, after the mock-ups in `.claude/work/t4-narrow-windows/mockups/index.html`: (a) the rails at 1100 and 860 as drawn in artboards 4 to 10, with the minimum width kept at 640; the five changes drawn only at 400 are not built; (b) the same, and the minimum width drops to 400 with the five changes of artboards 11 to 17; (c) no layout change; `minWidth` rises to 1000; (d) leave it as it is, and docs/design.md records that; (e) change the drawings first, and I say how. **Answer:** (a)
-45. T4 wrap-up review, about the new "Narrow windows" bullet in docs/design.md: is "rules out half of a 1920-pixel screen" my reason for not raising the minimum width to 1000? It is the agent's reason, taken from the UI review's item 27: (a) yes, keep it; (b) no, remove it or replace it. **Answer:**
-46. T4 wrap-up review, for the build task: in a narrow window, what do Control+F, Control+R, Add entries, and the palette's show or hide commands do? Today each writes the saved choice: (a) decide in the build task; (b) open the column over the content and write nothing; (c) do nothing while the column is a rail. **Answer:**
-47. T4 wrap-up review, for the build task: does the rule cover the sidebar on the guides list and in Settings, which were not drawn? (a) decide in the build task; (b) yes. **Answer:**
+45. T4 wrap-up review, about the new "Narrow windows" bullet in docs/design.md: is "rules out half of a 1920-pixel screen" my reason for not raising the minimum width to 1000? It is the agent's reason, taken from the UI review's item 27: (a) yes, keep it; (b) no, remove it or replace it. **Answer:** neither letter; my words, 2026-12-02: "I haven't ruled it out, I think decisions have lead to it being soft ruled out but not explicitly. I have no problem with supporting narrow UIs. I frequently use the app on a portrait mode 1920x1080 monitor." The agent read this as (b) and replaced the reason in docs/design.md.
+46. T4 wrap-up review, for the build task: in a narrow window, what do Control+F, Control+R, Add entries, and the palette's show or hide commands do? Today each writes the saved choice: (a) decide in the build task; (b) open the column over the content and write nothing; (c) do nothing while the column is a rail. **Answer:** (a)
+47. T4 wrap-up review, for the build task: does the rule cover the sidebar on the guides list and in Settings, which were not drawn? (a) decide in the build task; (b) yes. **Answer:** (a)
+48. T4, after my answer to decision 45: my portrait monitor is 1080 pixels wide, so every window on it is under the 1100 threshold and the rule shows the right panel as its rail there (content column 791 pixels in Roomy; 499 with the panel open beside it). Display scaling above 100% makes the window narrower still in the app's pixels: (a) keep 1100, and judge it in the real window when the rails are built; it is an open question of the proposed build task; (b) lower the panel's threshold below 1080 now, so the panel stays open on that monitor. **Answer:**
 
 ## Inbox
 
@@ -1040,3 +1049,4 @@ Format: `- [date] decision — reason`
 - [2026-11-24] T3: the focus ring on the "Label background" switch was present - my answer (a). Both keyboard lines for the switch are checked in `docs/checklist.md`.
 - [2026-11-24] T4, my answers to decisions 40 to 43: (a), (b), (a), (a). The mock-ups are static HTML files in `.claude/work/t4-narrow-windows/mockups/` that load the app's own `ui/src/app.css`; nothing leaves the machine. The 400-pixel drawing is the desktop window narrowed to 400 with mouse-sized controls, not a phone screen. My words: "Mobile support isn't something that has been discussed up until this point at length. If we add it it will come once we're feature complete as an after thought." Today's layout is drawn beside one proposal, the UI review's rails. The plan is approved.
 - [2026-12-02] T4, my answer (a) to decision 44: build the rails at 1100 and 860 as drawn in artboards 4 to 10, and keep the minimum width at 640. The five changes drawn only at 400 are not built. The rule and its reason are in docs/design.md section 5, "Narrow windows". Nothing is built in T4; the build is a proposal in the Inbox.
+- [2026-12-02] T4, my answers to decisions 45 to 47. 45, neither letter: I have not ruled out a minimum width of 1000 explicitly; earlier decisions ruled it out softly. My words: "I have no problem with supporting narrow UIs. I frequently use the app on a portrait mode 1920x1080 monitor." The agent replaced "rules out half of a 1920-pixel screen" in docs/design.md section 5 with this. 46 and 47: (a), both are decided in the build task. The agent added decision 48 about the 1100 threshold on that 1080-pixel monitor.
